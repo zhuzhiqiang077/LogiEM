@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.didichuxing.datachannel.arius.admin.persistence.mysql.baidu.SearchHistoryDAO">
+    
+    <resultMap id="BaseResultMap" type="com.didichuxing.datachannel.arius.admin.common.bean.po.baidu.SearchHistoryPO">
+        <result column="id" jdbcType="BIGINT" property="id"/>
+        <result column="user_name" jdbcType="VARCHAR" property="userName"/>
+        <result column="keyword" jdbcType="VARCHAR" property="keyword"/>
+        <result column="resource_types" jdbcType="VARCHAR" property="resourceTypes"/>
+        <result column="result_count" jdbcType="INTEGER" property="resultCount"/>
+        <result column="search_time" jdbcType="BIGINT" property="searchTime"/>
+        <result column="app_id" jdbcType="INTEGER" property="appId"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_name, keyword, resource_types, result_count, search_time, app_id, create_time
+    </sql>
+
+    <insert id="insert" parameterType="com.didichuxing.datachannel.arius.admin.common.bean.po.baidu.SearchHistoryPO"
+            useGeneratedKeys="true" keyColumn="id" keyProperty="id">
+        INSERT INTO search_history (user_name, keyword, resource_types, result_count, search_time, app_id)
+        VALUES (#{userName}, #{keyword}, #{resourceTypes}, #{resultCount}, #{searchTime}, #{appId})
+    </insert>
+
+    <select id="selectByUserName" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM search_history
+        WHERE user_name = #{userName}
+        ORDER BY search_time DESC
+        LIMIT #{limit}
+    </select>
+
+    <delete id="deleteByUserName">
+        DELETE FROM search_history
+        WHERE user_name = #{userName}
+    </delete>
+
+    <select id="selectByKeyword" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM search_history
+        WHERE keyword LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY search_time DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

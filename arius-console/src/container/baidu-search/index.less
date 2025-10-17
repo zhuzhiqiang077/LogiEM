@@ -1,0 +1,196 @@
+// 百度搜索页面样式
+.baidu-search-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+
+  .search-header {
+    background: #fff;
+    padding: 40px 20px 30px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    .search-logo {
+      margin-bottom: 30px;
+
+      h1 {
+        font-size: 32px;
+        color: #1890ff;
+        margin: 0;
+      }
+    }
+
+    .search-input-wrapper {
+      display: flex;
+      justify-content: center;
+
+      .ant-input-search {
+        .ant-input {
+          border-radius: 24px 0 0 24px;
+          height: 48px;
+          font-size: 16px;
+        }
+
+        .ant-input-search-button {
+          height: 48px;
+          border-radius: 0 24px 24px 0;
+        }
+      }
+    }
+  }
+
+  .search-content {
+    max-width: 1400px;
+    margin: 20px auto;
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+
+    .content-main {
+      flex: 1;
+      min-height: 400px;
+
+      .loading-wrapper {
+        text-align: center;
+        padding: 100px 0;
+      }
+
+      .search-results {
+        .result-header {
+          font-size: 14px;
+          color: #666;
+          margin-bottom: 10px;
+        }
+
+        .result-item {
+          margin-bottom: 16px;
+          transition: all 0.3s;
+
+          &:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          }
+
+          .result-header-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+
+            h3 {
+              margin: 0;
+              font-size: 18px;
+              color: #1890ff;
+
+              mark {
+                background-color: #fadb14;
+                padding: 2px 4px;
+                font-weight: bold;
+              }
+            }
+          }
+
+          .result-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+
+            mark {
+              background-color: #fadb14;
+              padding: 2px 4px;
+            }
+          }
+
+          .result-meta {
+            font-size: 12px;
+            color: #999;
+
+            .ml-10 {
+              margin-left: 10px;
+            }
+          }
+        }
+      }
+    }
+
+    .content-sidebar {
+      width: 300px;
+
+      .sidebar-card {
+        margin-bottom: 16px;
+
+        .hot-keywords {
+          .hot-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+
+            &:hover {
+              background: #f0f0f0;
+              padding-left: 8px;
+            }
+
+            .hot-rank {
+              width: 24px;
+              height: 24px;
+              line-height: 24px;
+              text-align: center;
+              margin-right: 8px;
+              border-radius: 4px;
+              background: #f0f0f0;
+              font-size: 12px;
+
+              &.top-three {
+                background: #ff4d4f;
+                color: #fff;
+                font-weight: bold;
+              }
+            }
+
+            .hot-keyword {
+              flex: 1;
+              font-size: 14px;
+              color: #333;
+            }
+
+            .hot-count {
+              font-size: 12px;
+              color: #999;
+            }
+          }
+        }
+
+        .search-history {
+          .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+
+            &:hover {
+              background: #f0f0f0;
+              padding-left: 8px;
+            }
+
+            .history-keyword {
+              flex: 1;
+              font-size: 14px;
+              color: #333;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+
+            .history-count {
+              font-size: 12px;
+              color: #999;
+              margin-left: 10px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
