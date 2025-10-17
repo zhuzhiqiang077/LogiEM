@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.didichuxing.datachannel.arius.admin.persistence.mysql.baidu.SearchIndexConfigDAO">
+    
+    <resultMap id="BaseResultMap" type="com.didichuxing.datachannel.arius.admin.common.bean.po.baidu.SearchIndexConfigPO">
+        <result column="id" jdbcType="BIGINT" property="id"/>
+        <result column="resource_type" jdbcType="VARCHAR" property="resourceType"/>
+        <result column="resource_id" jdbcType="VARCHAR" property="resourceId"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+        <result column="searchable_content" jdbcType="VARCHAR" property="searchableContent"/>
+        <result column="tags" jdbcType="VARCHAR" property="tags"/>
+        <result column="weight" jdbcType="INTEGER" property="weight"/>
+        <result column="status" jdbcType="TINYINT" property="status"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, resource_type, resource_id, title, description, searchable_content, tags, weight, status, create_time, update_time
+    </sql>
+
+    <insert id="insert" parameterType="com.didichuxing.datachannel.arius.admin.common.bean.po.baidu.SearchIndexConfigPO"
+            useGeneratedKeys="true" keyColumn="id" keyProperty="id">
+        INSERT INTO search_index_config (resource_type, resource_id, title, description, searchable_content, tags, weight, status)
+        VALUES (#{resourceType}, #{resourceId}, #{title}, #{description}, #{searchableContent}, #{tags}, #{weight}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.didichuxing.datachannel.arius.admin.common.bean.po.baidu.SearchIndexConfigPO">
+        UPDATE search_index_config
+        <trim prefix="SET" prefixOverrides=",">
+            <if test="title != null">,title = #{title}</if>
+            <if test="description != null">,description = #{description}</if>
+            <if test="searchableContent != null">,searchable_content = #{searchableContent}</if>
+            <if test="tags != null">,tags = #{tags}</if>
+            <if test="weight != null">,weight = #{weight}</if>
+            <if test="status != null">,status = #{status}</if>
+        </trim>
+        WHERE resource_type = #{resourceType} AND resource_id = #{resourceId}
+    </update>
+
+    <select id="selectByKeyword" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM search_index_config
+        WHERE status = 1
+        AND MATCH(title, searchable_content) AGAINST(#{keyword} IN BOOLEAN MODE)
+        <if test="types != null and types.size() > 0">
+            AND resource_type IN
+            <foreach collection="types" item="type" open="(" separator="," close=")">
+                #{type}
+            </foreach>
+        </if>
+        ORDER BY weight DESC, id DESC
+        LIMIT 100
+    </select>
+
+    <select id="selectByResource" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM search_index_config
+        WHERE resource_type = #{resourceType} AND resource_id = #{resourceId}
+    </select>
+
+    <delete id="deleteByResource">
+        DELETE FROM search_index_config
+        WHERE resource_type = #{resourceType} AND resource_id = #{resourceId}
+    </delete>
+
+</mapper>

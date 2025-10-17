@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.didichuxing.datachannel.arius.admin.persistence.mysql.baidu.HotSearchStatisticsDAO">
+    
+    <resultMap id="BaseResultMap" type="com.didichuxing.datachannel.arius.admin.common.bean.po.baidu.HotSearchStatisticsPO">
+        <result column="id" jdbcType="BIGINT" property="id"/>
+        <result column="keyword" jdbcType="VARCHAR" property="keyword"/>
+        <result column="search_count" jdbcType="INTEGER" property="searchCount"/>
+        <result column="last_search_time" jdbcType="BIGINT" property="lastSearchTime"/>
+        <result column="trend_score" jdbcType="DECIMAL" property="trendScore"/>
+        <result column="stat_date" jdbcType="DATE" property="statDate"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, keyword, search_count, last_search_time, trend_score, stat_date, create_time, update_time
+    </sql>
+
+    <insert id="insert" parameterType="com.didichuxing.datachannel.arius.admin.common.bean.po.baidu.HotSearchStatisticsPO"
+            useGeneratedKeys="true" keyColumn="id" keyProperty="id">
+        INSERT INTO hot_search_statistics (keyword, search_count, last_search_time, trend_score, stat_date)
+        VALUES (#{keyword}, #{searchCount}, #{lastSearchTime}, #{trendScore}, #{statDate})
+        ON DUPLICATE KEY UPDATE 
+            search_count = search_count + 1,
+            last_search_time = #{lastSearchTime}
+    </insert>
+
+    <update id="updateSearchCount">
+        UPDATE hot_search_statistics
+        SET search_count = search_count + 1,
+            last_search_time = UNIX_TIMESTAMP(NOW()) * 1000
+        WHERE keyword = #{keyword} AND stat_date = #{statDate}
+    </update>
+
+    <select id="selectTopByCount" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM hot_search_statistics
+        WHERE stat_date = #{statDate}
+        ORDER BY search_count DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectByKeywordAndDate" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM hot_search_statistics
+        WHERE keyword = #{keyword} AND stat_date = #{statDate}
+    </select>
+
+    <update id="updateTrendScore">
+        UPDATE hot_search_statistics
+        SET trend_score = #{trendScore}
+        WHERE keyword = #{keyword} AND stat_date = #{statDate}
+    </update>
+
+</mapper>
