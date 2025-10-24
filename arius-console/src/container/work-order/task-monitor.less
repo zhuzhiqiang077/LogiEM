@@ -1,0 +1,103 @@
+.task-monitor-container {
+  padding: 20px;
+  background: #f0f2f5;
+  min-height: 100vh;
+
+  .monitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 16px 24px;
+    background: #fff;
+    border-radius: 4px;
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .monitor-actions {
+      display: flex;
+      align-items: center;
+
+      .refresh-status {
+        color: #666;
+        font-size: 14px;
+      }
+
+      a {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .total-card {
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+
+    .ant-card-head {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+
+      .ant-card-head-title {
+        color: #fff;
+        font-weight: 500;
+      }
+    }
+
+    .ant-statistic-title {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .ant-statistic-content {
+      font-size: 28px;
+      font-weight: 600;
+    }
+  }
+
+  .priority-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+    transition: all 0.3s;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .ant-card-head {
+      .ant-badge {
+        margin-right: 8px;
+      }
+    }
+
+    .ant-statistic-title {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .ant-statistic-content {
+      font-size: 24px;
+      font-weight: 500;
+    }
+  }
+
+  .update-time {
+    margin-top: 16px;
+    padding: 12px 24px;
+    background: #fff;
+    border-radius: 4px;
+    text-align: right;
+    color: #999;
+    font-size: 12px;
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+  }
+}

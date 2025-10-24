@@ -65,5 +65,11 @@ public class WorkTaskPO extends BasePO {
      */
     private String expandData;
 
+    /**
+     * 任务优先级
+     * 1:高 2:中 3:低
+     */
+    private Integer priority;
+
 }
 

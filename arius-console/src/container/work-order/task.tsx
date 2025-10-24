@@ -37,6 +37,9 @@ export const TaskList = connect(null, mapDispatchToProps)(() => {
             const eT = moment(queryFromObject[k][1]).valueOf();
             const dT = moment(d[k]).valueOf();
             (dT >= sT && dT <= eT) ? '' : b = false;
+          } else if (k === 'priority' && queryFromObject[k]) {
+            // 优先级筛选
+            (d[k] === queryFromObject[k]) ? '' : b = false;
           } else {
             (d[k] + '')?.toLowerCase().includes(queryFromObject[k]) ? '' : b = false;
           }

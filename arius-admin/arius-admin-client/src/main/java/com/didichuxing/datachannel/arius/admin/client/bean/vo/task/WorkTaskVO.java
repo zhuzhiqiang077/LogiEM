@@ -77,5 +77,11 @@ public class WorkTaskVO extends BaseVO {
      */
     private String expandData;
 
+    /**
+     * 任务优先级
+     * 1:高 2:中 3:低
+     */
+    private Integer priority;
+
 }
 

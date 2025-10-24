@@ -62,5 +62,8 @@ public class WorkTaskDTO extends BaseDTO {
     @ApiModelProperty("数据中心")
     private String  dataCenter;
 
+    @ApiModelProperty("任务优先级 1:高 2:中 3:低")
+    private Integer priority;
+
 }
 
