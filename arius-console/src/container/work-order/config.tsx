@@ -14,6 +14,8 @@ import {
   TASK_STATUS_TYPE_MAP,
   TASK_TYPE_MAP,
   TASK_TYPE_MAP_LIST,
+  TASK_PRIORITY_MAP,
+  TASK_PRIORITY_LIST,
   VERSION_MAINFEST_TYPE,
 } from "constants/status-map";
 import { ILabelValue, IMenuItem, IStringMap } from "interface/common";
@@ -167,6 +169,13 @@ export const getTaskQueryXForm = () => {
       placeholder: "请输入",
     },
     {
+      dataIndex: "priority",
+      title: "任务优先级",
+      type: "select",
+      options: TASK_PRIORITY_LIST,
+      placeholder: "请选择",
+    },
+    {
       dataIndex: "createTime",
       title: "创建时间",
       type: "custom",
@@ -208,6 +217,24 @@ export const getTaskColumns = (reloadData: Function) => {
       dataIndex: "taskType",
       key: "taskType",
       render: (t: any) => <>{TASK_TYPE_MAP[t] || "_"}</>,
+    },
+    {
+      title: "任务优先级",
+      dataIndex: "priority",
+      key: "priority",
+      render: (t: number) => {
+        const priorityText = TASK_PRIORITY_MAP[t] || '中';
+        const colorMap = {
+          1: '#f5222d', // 高 - 红色
+          2: '#faad14', // 中 - 黄色
+          3: '#52c41a', // 低 - 绿色
+        };
+        return (
+          <span style={{ color: colorMap[t] || colorMap[2], fontWeight: 500 }}>
+            {priorityText}
+          </span>
+        );
+      },
     },
     {
       title: "任务状态",

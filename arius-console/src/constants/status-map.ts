@@ -244,6 +244,18 @@ export const TASK_TYPE_MAP_LIST = [
   { value: 5, text: '集群升级', label: '集群升级' },
 ] as ILabelValue[];
 
+export const TASK_PRIORITY_MAP = {
+  1: '高',
+  2: '中',
+  3: '低',
+} as IStatusMap;
+
+export const TASK_PRIORITY_LIST = [
+  { value: 1, text: '高', label: '高' },
+  { value: 2, text: '中', label: '中' },
+  { value: 3, text: '低', label: '低' },
+] as ILabelValue[];
+
 export const NODE_TYPE_MAP = [
   { value: 'masternode', text: 'master-node' },
   { value: 'clientnode', text: 'client-node' },

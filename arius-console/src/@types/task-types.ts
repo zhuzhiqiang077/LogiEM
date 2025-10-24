@@ -16,6 +16,7 @@ export interface ITask {
   taskType: number;
   businessKey: number;
   expandData: string;
+  priority?: number; // 任务优先级: 1-高, 2-中, 3-低
 }
 
 export interface ITaskBaseInfo {
@@ -99,4 +100,24 @@ export interface INodeTask {
 export interface ITaskLog {
   agent: string;
   user: string;
+}
+
+export interface ITaskMonitor {
+  highPriorityTotal: number;
+  highPriorityRunning: number;
+  highPriorityWaiting: number;
+  highPriorityFailed: number;
+  mediumPriorityTotal: number;
+  mediumPriorityRunning: number;
+  mediumPriorityWaiting: number;
+  mediumPriorityFailed: number;
+  lowPriorityTotal: number;
+  lowPriorityRunning: number;
+  lowPriorityWaiting: number;
+  lowPriorityFailed: number;
+  totalTasks: number;
+  totalRunning: number;
+  totalWaiting: number;
+  totalFailed: number;
+  timestamp: number;
 }

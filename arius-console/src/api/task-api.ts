@@ -74,3 +74,15 @@ export const upgradeTask = (id: number) => { // 升级
     method: 'POST',
   });
 };
+
+// 任务监控API
+export const getTaskMonitorStatistics = () => {
+  return fetch(`/v3/op/worktask/monitor/statistics`);
+};
+
+export const getTasksByPriority = (priority?: number) => {
+  const url = priority 
+    ? `/v3/op/worktask/monitor/tasks-by-priority?priority=${priority}`
+    : `/v3/op/worktask/monitor/tasks-by-priority`;
+  return fetch(url);
+};
